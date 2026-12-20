@@ -4,7 +4,7 @@ import { BOXES, CRA_LINKS, PLAIN_NAMES, RETURN_YEAR, boxDef, type Form } from ".
 import { money } from "../pipeline/checks";
 import type { Amount, Outcome, PairMode, SlipDoc } from "../pipeline/types";
 import { ReturnPanel } from "./ReturnPanel";
-import { SOURCE_RANK } from "../pipeline/intake";
+import { SOURCE_RANK, n } from "../pipeline/intake";
 
 interface Props {
   entries: Entry[];
@@ -228,8 +228,8 @@ function DocCard({ doc, mode, resolutions, onResolve }: { doc: SlipDoc } & Pick<
       {doc.nameDisagreements.length > 0 && (
         <p className={`card-note ${mode === "name" ? "bad" : ""}`}>
           {mode === "name"
-            ? `Paired by field name: ${doc.nameDisagreements.length} amounts sit under the wrong box.`
-            : `Field names point at the wrong box for ${doc.nameDisagreements.length} amounts here, so I went by position.`}
+            ? `Paired by field name: ${n(doc.nameDisagreements.length, "amount")} ${doc.nameDisagreements.length === 1 ? "sits" : "sit"} under the wrong box.`
+            : `Field names point at the wrong box for ${n(doc.nameDisagreements.length, "amount")} here, so I went by position.`}
         </p>
       )}
     </div>

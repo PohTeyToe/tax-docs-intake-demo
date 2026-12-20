@@ -14,6 +14,9 @@ export interface Input {
   bytes: Uint8Array;
 }
 
+/** "1 amount", "3 amounts" */
+export const n = (k: number, word: string) => `${k} ${word}${k === 1 ? "" : "s"}`;
+
 export type Step = { id: string; text: string; state: "run" | "done" | "warn" | "fail"; progress?: number };
 export type StepFn = (s: Step) => void;
 
@@ -114,7 +117,7 @@ async function readPdfInput(input: Input, mode: PairMode, existing: SlipDoc[], s
   const lib = await pdfjs();
   let r;
   try {
-    r = await readPdf(lib, input.bytes.slice(), { standardFontDataUrl: `${import.meta.env.BASE_URL}pdfjs/standard_fonts/` });
+    r = await readPdf(lib, input.bytes.slice(), { standardFontDataUrl: `${import.meta.env.BASE_URL}pdfjs/standard_fonts/`, useSystemFonts: false });
   } catch {
     return [reject({ kind: "rejected", reason: "unreadable", message: "That PDF wouldn't open. It may be damaged or password-protected." }, step)];
   }
@@ -188,15 +191,15 @@ async function readPdfInput(input: Input, mode: PairMode, existing: SlipDoc[], s
       view,
       alt: alt[si]?.amounts,
     };
-    track("doc.fields_read", `Read ${s.amounts.length} amounts from typed boxes`, "info", { form, amounts: s.amounts.length, copiesOnPage: s.copies, pairing: mode });
+    track("doc.fields_read", `Read ${n(s.amounts.length, "amount")} from typed boxes`, "info", { form, amounts: s.amounts.length, copiesOnPage: s.copies, pairing: mode });
     if (s.copies > 1) track("doc.copies_merged", `${s.copies} copies on one page, counted once`, "info", { form, copies: s.copies });
     if (s.nameDisagreements.length)
-      track("doc.names_disagree", `Field names point at the wrong box for ${s.nameDisagreements.length} amounts`, mode === "position" ? "info" : "bad", {
+      track("doc.names_disagree", `Field names point at the wrong box for ${n(s.nameDisagreements.length, "amount")}`, mode === "position" ? "info" : "bad", {
         form,
         boxes: s.nameDisagreements.map((d) => d.code).join(","),
         pairing: mode,
       });
-    step({ id: "extract", text: `Read ${s.amounts.length} amounts${s.copies > 1 ? ` (${s.copies} copies on the page, counted once)` : ""}`, state: "done" });
+    step({ id: "extract", text: `Read ${n(s.amounts.length, "amount")}${s.copies > 1 ? ` (${s.copies} copies on the page, counted once)` : ""}`, state: "done" });
     const o = dedupe(doc, [...existing, ...outcomes.filter((x) => x.kind === "added" || x.kind === "ask").map((x) => (x as { doc: SlipDoc }).doc)]);
     step({
       id: "result",
@@ -231,11 +234,14 @@ async function readImageInput(input: Input, existing: SlipDoc[], step: StepFn): 
   step({ id: "read", text: "Photo is sharp enough", state: "done" });
   step({ id: "ocr", text: "Reading the text", state: "run", progress: 0 });
   let words;
+  let ocrDone = false; // the reader can report progress after it resolves; ignore that
   try {
-    words = await ocr(canvas, (p) => step({ id: "ocr", text: "Reading the text", state: "run", progress: p }));
+    words = await ocr(canvas, (p) => !ocrDone && step({ id: "ocr", text: "Reading the text", state: "run", progress: p }));
+    ocrDone = true;
   } catch {
     return [reject({ kind: "rejected", reason: "unreadable", message: "The text reader didn't load. You can type the main boxes instead.", view: photoView }, step)];
   }
+  step({ id: "ocr", text: "Read the text", state: "done" });
   const cls = classifyWords(words);
   if (cls.foreign) {
     return [reject({ kind: "rejected", reason: "wrong-form", message: "This is a US W-2, not a Canadian slip. Add the T4 from the same job instead.", guessForm: "T4", view: photoView }, step)];
@@ -256,11 +262,11 @@ async function readImageInput(input: Input, existing: SlipDoc[], step: StepFn): 
     ];
   }
   const read = await readAligned(form, canvas, words, t);
-  track("doc.fields_read", `Read ${read.amounts.length} amounts from the photo`, "info", { form, amounts: read.amounts.length, matchedWords: t.matched });
+  track("doc.fields_read", `Read ${n(read.amounts.length, "amount")} from the photo`, "info", { form, amounts: read.amounts.length, matchedWords: t.matched });
   if (!read.amounts.length) {
     return [reject({ kind: "rejected", reason: "unreadable", message: `I found the ${form} but no amounts in its boxes.`, guessForm: form, view: photoView }, step)];
   }
-  step({ id: "extract", text: `Read ${read.amounts.length} amounts`, state: "done" });
+  step({ id: "extract", text: `Read ${n(read.amounts.length, "amount")}`, state: "done" });
   const doc: SlipDoc = {
     id: newId(),
     form,

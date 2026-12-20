@@ -1178,3 +1178,8 @@ button:disabled {
 .t-bad {
   border-top: 4px solid var(--coral);
 }
+
+.scene-file {
+  font: 600 22px/1 ui-monospace, "Cascadia Mono", Menlo, monospace;
+  fill: #8a7a63;
+}

@@ -149,6 +149,11 @@ export function SlipScene({ entry, mode, paused, intro }: Props) {
           </g>
         )}
         {!view && <rect x="0" y="0" width={W} height={H} fill="#fffdf8" filter="url(#shadow)" />}
+        {!view && entry && !entry.running && outcome?.kind === "rejected" && (
+          <text x={W / 2} y={H / 2} textAnchor="middle" dominantBaseline="middle" className="scene-file">
+            {entry.label}
+          </text>
+        )}
         {entry && !paused && (
           <rect key={scanKey} className="beam" x="0" y={-H * 0.25} width={W} height={H * 0.25} fill="url(#beam)" style={{ ["--h" as string]: `${H * 1.25}px` }} />
         )}
