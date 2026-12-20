@@ -1,4 +1,4 @@
-// In-page event log. Nothing leaves the browser; this is what a team dashboard would receive.
+// In-page event log. Events stay in the browser; this is what a team dashboard would receive.
 export interface TelemetryEvent {
   t: number;
   name: string;

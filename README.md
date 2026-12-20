@@ -1,10 +1,10 @@
 # Slip Intake
 
 An "add my tax docs" flow that runs entirely in the browser. Drop a Canadian T4, T4A or T5
-(a filled PDF or a photo), and it classifies the slip, reads each box, checks the amounts
-against CRA rules, asks about anything it isn't sure of, skips duplicates, and shows what
-lands on the return. When something fails (a blurry photo, a US W-2, last year's slip, a
-payroll import that times out), it says so and offers a way forward.
+(a filled PDF or a photo), and it classifies the slip, reads each supported box, checks the
+amounts against CRA rules, flags questionable amounts for the person to confirm, skips
+duplicates, and lists the slip amounts for review. When something fails (a blurry photo, a US
+W-2, last year's slip, a payroll import that times out), it says so and offers a way forward.
 
 ## The finding
 
@@ -41,10 +41,12 @@ Real, running in your browser:
   maximums, tax deducted above income, foreign tax paid above foreign income, wrong tax year,
   and amounts that aren't clean numbers.
 - De-duplication across sources (PDF, photo, import, typed): same form, year and payer, and
-  most amounts agree.
+  at least half of the amounts agree.
 - Retry logic for the import: a 2.5 s timeout per try, backoff of 0.6 s then 1.2 s, three tries,
   then a hand-back to upload.
-- The test set: 24 labelled files run through the same code, live, under both pairings.
+- The test set: 24 labelled cases (one is the same T5 added twice) run through the same code,
+  live, under both pairings. By position all 24 are handled right (the T4 photo also asks a
+  question). By field name, 3 T5 slips come out with 6 wrong values accepted without a question.
 - The event log: what a team dashboard would receive. It stays in the tab.
 
 Sample or simulated:
@@ -55,10 +57,13 @@ Sample or simulated:
 - The "photos" are renders of those PDFs on a drawn table, not camera shots.
 - The payroll service is simulated (normal, slow or down). The timeout and retry code around
   it is real.
-- The return lines come from the back of each CRA slip. Nothing is filed and nothing is tax advice.
+- The panel lists slip amounts for review, not return lines: where an amount goes on a return
+  (for example, foreign tax paid feeds the foreign tax credit calculation) depends on the
+  person's situation. Nothing is filed and nothing is tax advice.
 
-Limits: only T4, T4A and T5; photos need to be flat and straight-on (anything else gets the
-"type the main boxes" fallback); a PDF whose values live only in XFA data, with empty form
+Limits: only T4, T4A and T5, and only the boxes listed in `src/pipeline/forms.ts`; photos need
+to be flat and straight-on (a slip it can't line up gets the "type the main boxes" fallback; a
+photo that isn't a slip, like a receipt, gets a retake prompt); a PDF whose values live only in XFA data, with empty form
 fields, reads as blank.
 
 Not affiliated with the CRA or any tax software company.

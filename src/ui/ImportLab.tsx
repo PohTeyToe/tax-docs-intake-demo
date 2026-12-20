@@ -68,7 +68,7 @@ export function ImportLab({ onImported }: Props) {
       ? phase.ok
         ? phase.outcome?.kind === "duplicate"
           ? "Imported, and matched the T4 you already uploaded, so it was kept once."
-          : "Imported the T4. It’s in the chat and on your return."
+          : "Imported the T4. It’s in the chat with the other slips."
         : `No answer after ${MAX_ATTEMPTS} tries. The chat offers upload or a photo instead, so nobody is stuck.`
       : "";
 

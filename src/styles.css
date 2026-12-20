@@ -1191,3 +1191,10 @@ button:disabled {
   font: 600 22px/1 ui-monospace, "Cascadia Mono", Menlo, monospace;
   fill: #8a7a63;
 }
+
+.ret-ok {
+  margin: 0;
+  padding: 0 10px 8px;
+  color: var(--green);
+  font-weight: 600;
+}

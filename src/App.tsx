@@ -206,7 +206,7 @@ export default function App() {
           <span className="brand-mark" aria-hidden />
           Slip Intake
         </div>
-        <div className="top-note">Sample slips are made up. Nothing leaves your browser.</div>
+        <div className="top-note">Sample slips are made up. Your documents stay in your browser.</div>
       </header>
 
       <section className="hero">

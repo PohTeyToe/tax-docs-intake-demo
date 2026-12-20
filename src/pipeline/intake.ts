@@ -127,7 +127,7 @@ async function readPdfInput(input: Input, mode: PairMode, existing: SlipDoc[], s
     await r.close();
     return [
       reject(
-        { kind: "rejected", reason: "wrong-form", message: "This is a US W-2, not a Canadian slip. For a Canadian return, add the T4 from the same job instead.", guessForm: "T4" },
+        { kind: "rejected", reason: "wrong-form", message: "This demo only supports Canadian T4, T4A and T5 slips." },
         step,
       ),
     ];
@@ -244,7 +244,7 @@ async function readImageInput(input: Input, existing: SlipDoc[], step: StepFn): 
   step({ id: "ocr", text: "Read the text", state: "done" });
   const cls = classifyWords(words);
   if (cls.foreign) {
-    return [reject({ kind: "rejected", reason: "wrong-form", message: "This is a US W-2, not a Canadian slip. Add the T4 from the same job instead.", guessForm: "T4", view: photoView }, step)];
+    return [reject({ kind: "rejected", reason: "wrong-form", message: "This demo only supports Canadian T4, T4A and T5 slips.", view: photoView }, step)];
   }
   if (!cls.form) {
     return [reject({ kind: "rejected", reason: "not-a-slip", message: "This doesn't look like a T4, T4A or T5.", detail: "If it is one, retake it with the title in the frame.", view: photoView }, step)];

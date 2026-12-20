@@ -3,7 +3,7 @@ import { SAMPLES, type Entry, type Resolutions, type Sample } from "../App";
 import { BOXES, CRA_LINKS, PLAIN_NAMES, RETURN_YEAR, boxDef, type Form } from "../pipeline/forms";
 import { money } from "../pipeline/checks";
 import type { Amount, Outcome, PairMode, SlipDoc } from "../pipeline/types";
-import { ReturnPanel } from "./ReturnPanel";
+import { AmountsPanel } from "./AmountsPanel";
 import { SOURCE_RANK, n } from "../pipeline/intake";
 
 interface Props {
@@ -111,7 +111,7 @@ export function Chat(p: Props) {
           ))}{" "}
           and drop it here.
         </div>
-        <ReturnPanel docs={docs} mode={p.mode} resolutions={p.resolutions} />
+        <AmountsPanel docs={docs} mode={p.mode} resolutions={p.resolutions} />
       </div>
       <input ref={fileRef} type="file" hidden multiple accept="application/pdf,image/*" onChange={(e) => e.target.files && p.onFiles(e.target.files)} />
       <input ref={camRef} type="file" hidden accept="image/*" capture="environment" onChange={(e) => e.target.files && p.onFiles(e.target.files)} />
@@ -259,7 +259,7 @@ function EditAmount({ onSave }: { onSave: (v: number) => void }) {
 
 function Fallback({ o, onTyped }: { o: Extract<Outcome, { kind: "rejected" }>; onTyped: Props["onTyped"] }) {
   const [typing, setTyping] = useState(false);
-  const canType = o.reason !== "blank" && o.reason !== "not-a-slip";
+  const canType = o.reason !== "blank" && o.reason !== "not-a-slip" && o.reason !== "wrong-form";
   return (
     <div className={`card fallback r-${o.reason}`}>
       <p className="fb-msg">{o.message}</p>
