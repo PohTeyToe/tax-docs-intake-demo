@@ -136,8 +136,8 @@ export function EvalLab() {
               <b>{count("missed")}</b> wrong decision
             </li>
             {Object.keys(results[otherMode]).length === ITEMS.length && (
-              <li className="cmp">
-                By {otherMode === "name" ? "field name" : "position"}: {silentOther} silent
+              <li className={`cmp ${silentOther ? "silent" : ""}`}>
+                <b>{silentOther}</b> accepted silently when paired by {otherMode === "name" ? "field name" : "position"}
               </li>
             )}
           </ul>

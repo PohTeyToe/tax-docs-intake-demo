@@ -76,7 +76,7 @@ export function ImportLab({ onImported }: Props) {
     <section className="lab import" id="import">
       <div className="lab-copy">
         <h2>When the import is slow or down</h2>
-        <p>Each try gets {TIMEOUT_MS / 1000} s, then waits longer before the next. After three, it hands back to upload.</p>
+        <p>Each try gets up to {TIMEOUT_MS / 1000} s. A failed try waits a little longer before the next. After three, it hands back to upload.</p>
         <div className="seg" role="group" aria-label="Payroll service">
           {NETS.map((x) => (
             <button key={x.id} className={net === x.id ? "on" : ""} onClick={() => setNet(x.id)} aria-pressed={net === x.id}>

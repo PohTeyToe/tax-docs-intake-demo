@@ -926,6 +926,14 @@ button:disabled {
 .tally .cmp {
   color: var(--muted);
   font-size: 13px;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px dashed #d9cfbf;
+}
+.tally .cmp.silent {
+  color: var(--coral);
+  font-weight: 600;
+  font-size: 14px;
 }
 
 .log-body {

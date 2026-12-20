@@ -100,16 +100,16 @@ export function Chat(p: Props) {
           })}
         </div>
         <div className="own">
-          Your own: fill CRA’s blank{" "}
+          Try yours: fill a blank CRA{" "}
           {(["T4", "T4A", "T5"] as Form[]).map((f, i) => (
             <span key={f}>
               <a href={`forms/${f.toLowerCase()}-fill-26e.pdf`} download>
                 {f}
               </a>
-              {i < 2 ? ", " : ""}
+              {i === 0 ? ", " : i === 1 ? " or " : ""}
             </span>
           ))}{" "}
-          with any numbers, then drop it here.
+          and drop it here.
         </div>
         <ReturnPanel docs={docs} mode={p.mode} resolutions={p.resolutions} />
       </div>
@@ -174,7 +174,7 @@ function DocCard({ doc, mode, resolutions, onResolve }: { doc: SlipDoc } & Pick<
         <div>
           <b>{doc.payer || "Payer not read"}</b>
           <small>
-            {PLAIN_NAMES[doc.form]} · {doc.year ?? "year?"} · {sourceWord[doc.source]}
+            {PLAIN_NAMES[doc.form]} · {doc.year ?? "no year"} · {sourceWord[doc.source]}
           </small>
         </div>
         <span className={`state ${open.length ? "ask" : "ok"}`}>{open.length ? `${open.length} to check` : "Ready"}</span>

@@ -49,9 +49,7 @@ export function ReturnPanel({ docs, mode, resolutions }: { docs: SlipDoc[]; mode
             const bad = Math.abs(l.total - l.pageTotal) > 0.005;
             return (
               <li key={l.line} className={bad ? "bad" : l.asks ? "ask" : ""}>
-                <span>
-                  {l.label} <small>line {l.line}</small>
-                </span>
+                <span title={`Line ${l.line}`}>{l.label}</span>
                 <b>
                   {money(l.total)}
                   {bad && <small> should be {money(l.pageTotal)}</small>}

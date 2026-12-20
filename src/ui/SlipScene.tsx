@@ -108,7 +108,7 @@ export function SlipScene({ entry, mode, paused, intro }: Props) {
     : entry.running
       ? "Reading…"
       : doc
-        ? `${doc.form} · ${doc.payer || "payer not read"} · ${doc.year ?? "year not read"}${doc.copies > 1 ? ` · ${doc.copies} copies on the page, counted once` : ""}`
+        ? `${doc.form} · ${doc.payer || "payer not read"} · ${doc.year ?? "no year"}${doc.copies > 1 ? ` · ${doc.copies} copies on the page, counted once` : ""}`
         : outcome?.kind === "rejected"
           ? outcome.message
           : "";
